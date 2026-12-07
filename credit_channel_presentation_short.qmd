@@ -1,7 +1,7 @@
 ---
 title: "The Climate Credit Channel: Physical Shocks and Monetary Policy Transmission in South Africa"
 subtitle: "Public Sector Economist's Forum, Durban"
-date: "1 December 2026"
+date: "2 December 2026"
 date-format: "D MMMM YYYY"
 format:
   beamer:
@@ -46,7 +46,7 @@ format:
             % Title and subtitle (event) inside the banner
             \node[anchor=south west, text width=0.84\paperwidth, align=left, text=white, inner sep=0pt]
               at ([xshift=0.08\paperwidth, yshift=-0.46\paperheight]current page.north west)
-              {\fontsize{21}{26}\selectfont\bfseries\inserttitle\par};
+              {\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{21}{26}\selectfont\bfseries\inserttitle\par};
             \node[anchor=north west, text width=0.84\paperwidth, align=left, text=TitleAccent, inner sep=0pt]
               at ([xshift=0.08\paperwidth, yshift=-0.49\paperheight]current page.north west)
               {\fontsize{12}{15}\selectfont\insertsubtitle\par};
@@ -59,6 +59,14 @@ format:
                {\fontsize{11}{14}\selectfont\insertinstitute\par}
                \vspace{0.3em}
                {\fontsize{10}{13}\selectfont\color{gray}\insertdate\par}};
+            <!-- % SARB logo, right of the author block -->
+            <!-- \node[anchor=north east, inner sep=0pt] -->
+            <!--   at ([xshift=-0.08\paperwidth, yshift=-0.655\paperheight]current page.north east) -->
+            <!--   {\includegraphics[width=0.17\paperwidth]{sarb_logo.png}}; -->
+            % Disclaimer at the bottom of the slide
+            \node[anchor=south west, text width=0.84\paperwidth, align=left, text=gray, inner sep=0pt]
+              at ([xshift=0.08\paperwidth, yshift=0.085\paperheight]current page.south west)
+              {\fontsize{8}{10}\selectfont\itshape The views expressed here are our own and not those of the South African Reserve Bank.\par};
           \end{tikzpicture}%
         }
     institute: "South African Reserve Bank"
@@ -71,7 +79,7 @@ authors:
     roles: writing
     corresponding: true
     email: Tichinashe.Mabugu@resbank.co.za
-  - name: Xolani Sibande, PhD
+  - name: Xolani Sibande, Ph.D
     affiliation:
     - name: South African Reserve Bank
       department: Economic Research Department
@@ -111,28 +119,75 @@ odd_plot_function  <- function(n) (plots[[n]] + plots[[n + 2]] + plots[[n + 4]])
 asym_odd_function  <- function(n) (asym_plots[[n]] + asym_plots[[n + 2]] + asym_plots[[n + 4]])
 ```
 
+
+
+
 # Motivation
+
+## What are we doing in simple terms?
+
+\Large
+**When the weather turns extreme, does a rate hike bite harder?**
+\normalsize
+
+\vspace{2mm}
+
+1. **The usual story:** the Reserve Bank raises the repo rate and banks raise lending rates.
+2. **The twist:** a drought or heatwave hits borrowers' incomes and assets at the same time.
+3. **Our question:** does the second make the first **stronger** and **longer-lasting**?
+4. **In short:** this is an indirect way of asking whether climate risk can tighten funding conditions.
+
+\vspace{2mm}
+
+
+## A real-world episode: the 2015/16 El Niño drought
+
+\scriptsize
+| MPC date | Repo decision | Cum. repo | Household mortgage rate | Cum. change |
+|:--|:--|:--:|:--|:--:|
+| Nov 2015 | +25 bp to 6.25% | +25 bp | 9.11% (2015Q4) | +23 bp |
+| Jan 2016 | +50 bp to 6.75% | +75 bp | 9.72% (2016Q1) | +84 bp |
+| Mar 2016 | +25 bp to 7.00% | +100 bp | 10.00% (2016Q2) | +112 bp |
+| Mar 2016 to Jul 2017 | Held at 7.00% | +100 bp | 10.12% (2017Q2) | +124 bp |
+| Jul 2017 | Cut 25 bp to 6.75% | **+75 bp** | 9.92% (2017Q3) | **+104 bp** |
+
+\normalsize
+- The household mortgage rate kept rising for five quarters after the last hike and fell by less than the repo rate when policy eased.
+\vspace{-1mm}
+\begin{flushleft}
+{\tiny Source: SARB. Changes relative to 2015Q3 (8.88\%)}
+\end{flushleft}
+
+
+# Key takeaways
+
+## What we find
+- **Significant results:** Monetary policy transmission to credit markets is stronger and more persistent when a tightening coincides with a physical climate shock.
+- **Mechanism:** The effect shows up in lending rates (the price of credit) rather than volumes, and most clearly for temperature shocks. It looks like risk repricing rather than credit rationing.
+- **Disentangle climate from other shocks:** Climate shocks are usually read as supply shocks, but they also work through borrowers' balance sheets and the cost of credit.
+- **Unintended restrictiveness:** A tightening that coincides with severe heat or drought transmits more strongly, and for longer, than the policy rate path implies. Models that ignore the climate state overstate the room for tightening and understate how long its effects last.
+
+
+## What does this mean in the real world?
+
+- **'Looking through'.** If our analysis of the price of credit is correct, looking through climate shocks is increasingly difficult to justify.
+- **Awareness.** Banks are increasingly aware of the role of climate risk on their balance sheets and are adjusting to this reality.
+- **Challenge.** The broader question is how this affects funding in general. For example, public-sector projects have an **internal rate of return** [@sibande2018potential] that they must earn to deliver a social good. Climate risk may be pushing this number higher, placing additional pressure on funding.
+
+
+# Framework
 
 ## The credit channel and the external finance premium
 
 \small
-- Monetary policy works partly through the **external finance premium (EFP)**: the wedge between the cost of external and internal funds [@bernanke1995]
+- Monetary policy works partly through the **external finance premium (EFP)**: the wedge between the cost of external and internal funds [@bernanke1995].
 $$
 \text{EFP}_t \equiv r^{ext}_t - r^{int}_t > 0
 $$
-- A tightening weakens borrower balance sheets through **cash-flow**, **collateral** and **demand** effects, raising the EFP and lowering spending [@bernanke1996; @kiyotaki1997]
-- Lending rates embed the premium: $r^{L} = r^{p} + \text{EFP}$
-- But the channel is not fully understood: its strength varies across borrowers, products and time, and evidence for emerging economies is thin [@altavilla2020; @mishra2012]
+- A tightening weakens borrower balance sheets through **cash-flow**, **collateral** and **demand** effects, raising the EFP and lowering spending [@bernanke1996; @kiyotaki1997].
+- Lending rates embed the premium: $r^{L} = r^{p} + \text{EFP}$.
+- But the channel is not fully understood: its strength varies across borrowers, products and time, and evidence for emerging economies is thin [@altavilla2020; @mishra2012].
 
-## The gap and our question
-
-- **Literature A:** monetary policy $\rightarrow$ credit through the EFP, identified with policy surprises
-- **Literature B:** climate shocks $\rightarrow$ balance sheets, loan pricing and inflation [@dafermos2018; @correa2026]
-- **Gap:** the interaction between physical climate shocks and monetary policy transmission to credit remains underexplored, especially in emerging economies
-
-\vspace{2mm}
-
-**Research question:** Does climate change the transmission of monetary policy to credit markets in South Africa, and how do physical climate shocks affect the strength and persistence of that transmission across credit products and borrowers?
 
 ## Conceptual framework
 
@@ -143,22 +198,21 @@ R^{c}_{it} = R_t + f\!\left(D_t / E_t\right), \quad f' > 0
 R^{h}_{it} = R_t + \phi_t, \quad \phi_t > 0
 $$
 
-- **Corporates:** a climate shock damages capital and collateral, raising debt $D_t$ and lowering equity $E_t$, so the premium rises on top of the policy move [@laumer2025]
-- **Households:** lost income, wealth and collateral widen the household spread $\phi_t$
-- **Dampening is also possible:** cash buffers, insurance [@gallagher2017; @sharpe2020] or adaptation-driven borrowing [@xu2025]; weaker loan demand can leave banks less scope to reprice
-- **Amplification** means a larger response than policy alone; **dampening** a smaller one. The net effect is empirical
+- **Corporates:** a climate shock damages capital and collateral, raising debt $D_t$ and lowering equity $E_t$, so the premium rises on top of the policy move [@laumer2025].
+- **Households:** lost income, wealth and collateral widen the household spread $\phi_t$.
+- **Dampening is also possible:** cash buffers, insurance [@gallagher2017; @sharpe2020] or adaptation-driven borrowing [@xu2025] can mute the response, and weaker loan demand can leave banks with less scope to reprice.
+- **Amplification** means a larger response than policy alone; **dampening** means a smaller one. The net effect is an empirical question.
 
 # Data and Empirics
 
 ## Policy surprises and climate shocks
 
 \small
-- **Why surprises?** The repo rate responds to inflation, output and potentially the weather. We need policy variation orthogonal to the information sets of policymakers and markets [@romer2004]
-- **Three surprise measures:**
-  - Romer and Romer: rate change purged of SARB forecasts [@romer2004; @merrino2022]
-  - Miyajima: policy-rate forecast error purged of inflation and growth news [@miyajima2024]
-  - Target factor: high-frequency market moves around MPC announcements [@gurkaynak2005; @pirozhkova2025]
-- **Climate shocks:** population-weighted ERA5 temperature and precipitation, in standard deviations from calendar-month norms
+- **Why surprises?** The repo rate responds to inflation, output and potentially the weather. We need policy variation orthogonal to the information sets of policymakers and markets [@romer2004].
+- **Two surprise measures:**
+  - Romer and Romer: rate change purged of SARB forecasts [@romer2004; @merrino2022].
+  - Target factor: high-frequency market moves around MPC announcements [@gurkaynak2005; @pirozhkova2025].
+- **Climate shocks:** population-weighted ERA5 temperature and precipitation, in standard deviations from calendar-month norms.
 $$
 \text{ClimateShock}_{t} = \frac{x_{t} - \bar{x}_{t}}{\sigma_{t}}
 $$
@@ -166,11 +220,11 @@ $$
 ## Data
 
 \small
-- **Sample:** South Africa, 2013Q1 to 2025Q1, quarterly; bank-quarter panel of the 4 major banking groups
-- **Credit (SARB BA900 and BA930):** lending rates and log volumes for corporate and household borrowers, each split into unsecured, secured and mortgage credit [@sibande2025]
-- **Policy surprises:** Romer and Romer, Miyajima, Target factor; aggregated to quarters
-- **Climate shocks:** ERA5 temperature and precipitation deviations
-- **Controls (robustness):** GDP growth, USD/ZAR, unemployment rate
+- **Sample:** South Africa, 2013Q1 to 2025Q1, quarterly; bank-quarter panel of the four major banking groups.
+- **Credit (SARB BA900 and BA930):** lending rates and log volumes for corporate and household borrowers, each split into unsecured, secured and mortgage credit [@sibande2025].
+- **Policy surprises:** Romer and Romer, Target factor; aggregated to quarters.
+- **Climate shocks:** ERA5 temperature and precipitation deviations.
+- **Controls (robustness):** GDP growth, USD/ZAR, unemployment rate.
 
 ```{r}
 #| label: fig-climate-shocks
@@ -188,23 +242,13 @@ $$
 \normalsize
 
 \small
-- **Fixed effects:** contemporaneous version of the same model, with bank-clustered standard errors
-- **Local projections** for $h = 0, \ldots, 12$ quarters [@jorda2005]; Driscoll-Kraay standard errors [@driscoll1998]
-- $\hat\beta^{h}_2$ is the policy-only response; $\hat\beta^{h}_2 + \hat\beta^{h}_3$ is the response with a climate shock. **The gap is the amplification or dampening**
-- **Extreme states:** evaluate $\hat\beta^{h}_2 + \hat\beta^{h}_3 \cdot c$ at $c \in \{+3, -3\}$ (extreme heat, extreme lack of rain)
+- **Fixed effects:** contemporaneous version of the same model, with bank-clustered standard errors.
+- **Local projections** for $h = 0, \ldots, 12$ quarters [@jorda2005]; Driscoll-Kraay standard errors [@driscoll1998].
+- $\hat\beta^{h}_2$ is the policy-only response; $\hat\beta^{h}_2 + \hat\beta^{h}_3$ is the response with a climate shock. **The gap is the amplification or dampening.**
+- **Extreme states:** evaluate $\hat\beta^{h}_2 + \hat\beta^{h}_3 \cdot c$ at $c \in \{+3, -3\}$ (extreme heat, extreme lack of rain).
 
 # Results
 
-## Contemporaneous evidence: the effect is in prices
-
-```{r}
-#| label: fig-fe-rates
-#| fig-height: 5.4
-#| out-height: "70%"
-fixed_effects |> pluck(2)
-```
-
-\tiny Interaction coefficients with 95% confidence intervals; teal denotes significance at 5%. Log credit volumes show little consistent interaction: the effect is risk repricing, not rationing.
 
 ## Dynamic evidence: corporate lending rates and temperature
 
@@ -228,34 +272,26 @@ asym_odd_function(7) / asym_odd_function(31)
 extensions |> pluck("combined_gg")
 ```
 
-## A real-world episode: the 2015/16 El Niño drought
-
-\scriptsize
-| MPC date | Repo decision | Cum. repo | Household mortgage rate | Cum. change |
-|:--|:--|:--:|:--|:--:|
-| Nov 2015 | +25 bp to 6.25% | +25 bp | 9.11% (2015Q4) | +23 bp |
-| Jan 2016 | +50 bp to 6.75% | +75 bp | 9.72% (2016Q1) | +84 bp |
-| Mar 2016 | +25 bp to 7.00% | +100 bp | 10.00% (2016Q2) | +112 bp |
-| Mar 2016 to Jul 2017 | Held at 7.00% | +100 bp | 10.12% (2017Q2) | +124 bp |
-| Jul 2017 | Cut 25 bp to 6.75% | **+75 bp** | 9.92% (2017Q3) | **+104 bp** |
-
-\normalsize
-- The lending rate kept rising five quarters after the last hike and fell by less than the repo rate when policy eased
-\vspace{-1mm}
-\begin{flushleft}
-{\tiny Source: SARB. Changes relative to 2015Q3 (8.88\%)}
-\end{flushleft}
 
 # Conclusion
 
-## Findings and policy implications
+## Summary of findings
 
 \small
-1. **Climate shocks alter transmission.** Significant interactions appear across a large share of product-horizon combinations
-2. **Prices, not quantities.** Effects concentrate in lending rates, consistent with risk repricing through the EFP
-3. **Temperature amplifies; precipitation depends on the threshold.** Drought-like conditions amplify, moderate rain does not
-4. **A tail phenomenon.** Extreme-state responses diverge sharply and durably from the baseline
-5. **Persistent.** The interaction peaks around 8 quarters and stays significant for roughly two years
+1. **Climate shocks alter transmission.** Significant interactions appear across a large share of product-horizon combinations.
+2. **Prices, not quantities.** Effects concentrate in lending rates, consistent with risk repricing through the EFP.
+3. **Temperature amplifies; precipitation depends on the threshold.** Drought-like conditions amplify, moderate rain does not.
+4. **A tail phenomenon.** Extreme-state responses diverge sharply and durably from the baseline.
+5. **Persistent.** The interaction peaks around 8 quarters and stays significant for roughly two years.
+
+## A developing area: towards a differentiated approach
+
+- **A developing area:** climate shocks do not fit neatly into the usual shock categories. They hit supply, balance sheets and credit conditions at the same time.
+- **A new shock category:** treat climate shocks as a category of their own, and work out the policy implications as we learn how they transmit.
+- **A differentiated approach:** the effects differ by type of shock, credit product and severity, so a single rule of thumb will not fit.
+- **Learn as we go:** build the evidence step by step and update the policy response as it comes in.
+- **Beyond monetary policy:** the same approach applies wherever policy meets climate risk, for example public-sector funding and financial stability.
+
 
 ## The End
 
