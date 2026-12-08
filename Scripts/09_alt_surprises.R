@@ -13,11 +13,16 @@ source(here("Functions", "fx_plot.R"))
 
 # Import and Clean Data --------------------------------------------------------
 forecast_tbl <- read_rds(here("Outputs", "artifacts_bloomberg_forecast.rds")) |> 
-  pluck(1) 
+  pluck(1) |> 
+  rename(
+    date          = `Forecast Date`,
+    repo_forecast = `South Africa Repo Average Rate`,
+    gdp_forecast  = `South Africa GDP Forecast YoY%`,
+    cpi_forecast  = `South Africa CPI Forecast YoY%`
+  )
 
 actual_tbl <- read_rds(here("Outputs", "artifacts_bloomberg_actuals.rds")) |> 
-  pluck(2) 
-
+  pluck(2)
 
 # Merge Datasets -----------------------------------------------------
 combined_tbl <- forecast_tbl |> 

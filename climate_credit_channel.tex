@@ -1,4 +1,5 @@
 % Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 \PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
@@ -7,22 +8,22 @@
   letterpaper,
   DIV=11,
   numbers=noendperiod]{scrartcl}
-
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb}
-\usepackage{setspace}
+\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
-  \usepackage{unicode-math}
+  \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else  
-    % xetex/luatex font selection
+\ifPDFTeX\else
+  % xetex/luatex font selection
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -30,22 +31,34 @@
   \usepackage[]{microtype}
   \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
 }{}
-\usepackage{xcolor}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\setcounter{secnumdepth}{5}
+\usepackage{setspace}
 % Make \paragraph and \subparagraph free-standing
+\makeatletter
 \ifx\paragraph\undefined\else
   \let\oldparagraph\paragraph
-  \renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
 \fi
 \ifx\subparagraph\undefined\else
   \let\oldsubparagraph\subparagraph
-  \renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
 \fi
+\makeatother
 
 
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -57,17 +70,35 @@
 \makesavenoteenv{longtable}
 \usepackage{graphicx}
 \makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
 % Set default figure placement to htbp
-\makeatletter
 \def\fps@figure{htbp}
 \makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[round]{natbib}
+\bibliographystyle{apalike}
+
 
 \usepackage{fontspec}
 \usepackage{multirow}
@@ -171,15 +202,13 @@
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\usepackage[round]{natbib}
-\bibliographystyle{apalike}
 \usepackage{bookmark}
-
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same} % disable monospaced font for URLs
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
   colorlinks=true,
   linkcolor={blue!000!black},
@@ -188,9 +217,9 @@
   urlcolor={blue!000!black},
   pdfcreator={LaTeX via pandoc}}
 
+
 \author{}
 \date{}
-
 \begin{document}
 
 \title{The Climate Credit Channel: Physical Shocks and Monetary Policy Transmission in South Africa}
@@ -214,25 +243,25 @@ AAAAAA
 \textbf{JEL Codes}: 
 \newpage
 
+
 \setstretch{1.5}
 \section{Introduction}\label{introduction}
 
-The credit channel is a central mechanism through which monetary policy
-reaches the real economy. By altering the external finance premium ---
-the wedge between the cost of internal and external funds generated by
-credit-market frictions --- monetary policy shifts the borrowing costs
-and balance sheet positions of both firms and households, with
-downstream effects on investment, consumption, and ultimately output and
-prices \citep{bernanke1995}. Two linkages underpin this transmission:
-the balance sheet channel, which operates through changes in borrower
-net worth and collateral values, and the bank lending channel, which
-operates through the supply of loanable funds \citep{hall2001}.
-Considerable empirical evidence has established the balance sheet
-channel as quantitatively important in advanced economies
-\citep{aysun2013, altavilla2024, ashcraft2007}, yet a full accounting of
-its strength remains elusive, particularly in emerging markets where the
-institutional context differs markedly from the settings in which most
-of this evidence was gathered \citep{pirozhkova2025}.
+Monetary policy largely reaches households and firms through the terms
+under which they can borrow. A change in the policy rate changes the
+cost of borrowing directly, and it also changes the financial position
+of borrowers. In turn the premium that lenders charge in addition to the
+risk free rate changes. This effect is a feature of the credit channel.
+\citet{bernanke1995} describe the credit channel as a mechanism that
+reinforces the traditional interest rate effect. They posit that the
+credit channel works through the external finance premium which is the
+difference between the cost of funds raised from lenders and the
+opportunity cost of funds generated internally. The external finance
+premium is higher for borrowers in weaker financial positions (seen
+through metrics such as collateral and net worth)
+\citep{bernanke1995, bernanke1996}. A policy tightening weakens balance
+borrow balance sheets further and in turn raises the premium. As a
+result, the cost of credit increases by more than the policy rate alone.
 
 A related challenge is that observed credit responses to monetary policy
 do not always conform to the predictions of standard transmission
@@ -304,13 +333,190 @@ strength of the credit channel, with implications for how
 climate-vulnerable central banks model and communicate monetary policy
 transmission.
 
-The remainder of the paper is organised as follows. Section 2 develops
-the conceptual framework linking climate shocks to the external finance
-premium. Section 3 describes the data and methodology, including the
-construction of the monetary policy surprise and climate shock series.
-Section 4 presents the main fixed effects and local projection results.
-Section 5 examines heterogeneity across shock types, credit products,
-and climate intensity. Section 6 concludes.
+The remainder of the paper is organised as follows. Section 2 reviews
+the related literature. Section 3 develops the conceptual framework
+linking climate shocks to the external finance premium. Section 4
+describes the data and methodology, including the construction of the
+monetary policy surprise and climate shock series. Section 5 presents
+the main fixed effects and local projection results. Section 6 examines
+heterogeneity across shock types, credit products, and climate
+intensity. Section 7 concludes.
+
+\section{Literature Review}\label{literature-review}
+
+Conventional monetary policy follows the traditional interest rate
+channel. That is, policy rates change the cost of borrowing and this, in
+turn, informs investment and spending decisions \citep{mishkin1995}.
+\citet{bernanke1995} put forward at least two issues with accounting for
+outcomes using the traditional interest rate channel only. First,
+estimated cost of capital elasticities are too small to explain the size
+and speed of the response of spending to policy, and second, firms in
+different financial positions respond differently to the same change in
+rates. They posit that the credit channel explains both observations. In
+cases where information is asymmetric and monitoring is costly, external
+funds are more expensive than internal funds, and, in addition, the size
+of the premium falls with the borrower's net worth
+\citep{bernanke1989, hubbard1998}.
+
+The credit channel is generally understood to be made up of the balance
+sheet and bank lending channels. The balance sheet channel governs how
+policy interacts with the financial positions of borrowers
+\citep{bernanke1995}. For example, tighter policy raises debt servicing
+costs, reduces asset value and reduces sales, which weakens the
+financial position of firms. \citet{gertler1994} find that sales of and
+bank lending to small manufacturing firms, which depend more heavily on
+bank credit, contract much more sharply than large firms after a
+monetary tightening. A similar logic applies to households where
+collateral and debt service costs define the financial position of the
+borrower in this case \citep{SLACALEK2020103879, bahaj2022}. The bank
+lending channel deals with how interest rates could affect lenders' loan
+supply volumes. If banks cannot replace lost deposits with other funding
+at no cost, a tightening reduces the volume of credit they are able to
+extend \citep{bernanke1988, kashyap1993}. This effect is generally
+strongest in the case of small banks with less liquidity and capital
+\citep{kashyap2000, jimenez2012}. \citet{pirozhkova2025} find that the
+bank lending channel operates in South Africa.
+
+For this paper, the most relevant implication of credit channel work
+concerns lending rates. Complete and immediate passthrough from the
+policy rate would mean that lending rates carry no additional
+information beyond the policy rate itself. However, in practice
+passthrough is partial, slow and uneven across banks, and it depends on
+bank balance sheets \citep{ALTAVILLA202081}. Interest rate passthrough
+is also slower when the policy change is not anticipated
+\citep{KLEIMEIER20061839}. Throughout this paper, a bank lending rate
+can be thought of as the policy rate plus a premium that reflects both
+the lender's assessment of the borrower and the bank's own funding
+costs, capital and liquidity, so that a change in these factors appears
+in the price of credit even when the policy rate is unchanged.
+
+Although the existence of the credit channel is well established, its
+quantitative importance is not. Work on firms has found varying results.
+In one case, \citet{ottonello2020} finds that investment by firms with
+low default risk, is the most responsive to monetary shocks. In another
+case, \citet{cloyne2023} find that the borrowing of younger firms that
+pay no dividends is most sensitive to collateral values and in turn,
+monetary policy movements. \citet{anderson2024} show that the credit
+spreads of highly leveraged firms rise by more after a tightening, and
+\citet{palazzo2022} report a similar result for firms with higher credit
+risk. Moreover, the structure of debt matters since firms with more
+floating-rate bank debt are more exposed to monetary policy shocks
+\citep{ippolito2018, gurkaynak2022} . While no consensus from these
+studies has been reached on which characteristic decides the extent to
+which firms respond to monetary policy, they do agree that the response
+to policy varies with the state of balance sheets.
+
+Monetary policy transmission also varies as macroeconomic conditions
+vary. For example, there is evidence of monetary policy transmission
+having smaller impacts during recessions \citep{tenreyro2016}. Business,
+credit and interest rate cycles are also consequential for transmission
+in advanced economies \citep{alpanda2021}. For low-income countries, the
+bank lending channel has been found to be weak and unreliable because of
+shallow financial markets and a concentrated banking sector. South
+Africa is a unique case because it is characterised by deep financial
+markets and a concentrated banking sector. Thus far, adjacent work on
+South Africa has examined the distributional effects of monetary policy
+\citep{merrino2022, miyajima2024} and the influence of regulation on
+bank lending \citep{sibande2025, sibande2025a}, but has not examined how
+the strength of transmission varies with conditions outside the
+financial system. \citet{LAUMER2025104949} find the effects of monetary
+policy differ markedly when supply chains are under strain. Our approach
+is similar in spirit, but with weather as the conditioning variable
+rather than supply chain pressure.
+
+To estimate the effect of policy on credit, monetary policy changes must
+be plausibly exogenous from conditions to which the central bank
+responds. Two types of monetary policy surprises have resulted from work
+seeking to exogenously identify monetary policy impacts. The first are
+forecast-based surprises surprises pioneered by \citet{romer2004}. In
+this work, they regress changes in the intended policy rate on the
+central bank's forecasts of inflation and activity and treat the
+residual as the policy shock. The second type of suprises are high
+frequency surprises which use changes in interest rate futures or other
+asset prices in a short window around policy announcements.
+\citet{kuttner2001} shows that market interest rates respond strongly to
+the unanticipated component of a policy change but almost not at all to
+the anticipated component. Importantly, \citet{gurkaynak2005} find that
+the current policy rate and its expected path both move asset prices. In
+more recent work, \citet{swanson2021} separates the effects of rate
+changes, forward guidance and asset purchases.
+
+The body of literature using monetary policy surprises has indicated
+that these surprises affect the cost of credit by more than their effect
+on risk-free rates. A surprise tightening, for example, raises corporate
+and mortgage spreads \citep{gertler2015}. The work of
+\citet{caldara2019} shows that monetary policy shocks yield real
+activity declines and in turn, changes in corporate credit spreads.
+Following a surprise tightening, there is evidence that expected growth
+is revised upwards by forecasted owing to the central bank's signal on
+the outlook of the economy that is embedded in surprises
+\citep{nakamura2018}. On the other hand, \citet{jarocinski2020} find
+that a central bank information shock raises both interest rates and
+stock prices. These mixed effects indicate that a measured surprise need
+not behave like a textbook contraction, and that results should be
+checked across measures built from different information.
+
+In South Africa, forecast-based surprises based on \citet{romer2004}
+have been constructed by @\citet{merrino2022}. \citet{pirozhkova2024}
+extract four surprises from the reaction of money market rates, swap
+rates and the sovereign credit default swap spread to South Africa's
+Monetary Policy Committee announcements, one of which captures surprises
+to the short-term rate. We use both the forecast-based and
+high-frequency class of surprises in this work.
+
+There now exists a growing body of work indicating that weather affects
+prices \citep{heinen2019, parker2018, mukherjee2021, iccarelli2024}. A
+natural literature that follows these finds has subsequently related to
+what the optimal response of monetary policy ought to be to
+weather-related shocks. \citet{keen2011} show that the appropriate
+response to a disaster can be an increase in the policy rate in a New
+Keynesian model while \citet{fratzscher2020} find that
+inflation-targeting countries perform better after large disasters,
+partly because of how monetary policy responds. There is also evidence
+that policy rates change after large earthquakes\citep{klomp2020}.
+Hence, the policy rate may itself respond to the weather, which is a
+further reason to work with policy surprises and not with the policy
+rate.
+
+The research closest to ours examines how banks and borrowers behave
+after climate events. On the supply side, exposure to catastrophe risk
+reduces the provision of bank credit for commercial property
+\citep{garmaise2009}. There is evidence showing the following a
+disaster, banks with branches in several markets move lending toward the
+affected area in response to increased credit demand \citep{cortes2017}.
+Local banks also increase lending to affected firms through recovery
+lending \citep{koetter2020} and independent banks in affected regions
+strengthen their capital positions \citep{schuwer2019}. \citet{berg2012}
+find that loan demand rises after volcanic eruptions in Ecuador but
+access to credit becomes more restricted, except for borrowers with an
+existing bank relationship. In line with this, firms draw on credit
+lines when severe weather reduces their cash flow \citep{brown2021}.
+
+There also exists a body of research on climate and prices in the credit
+market. In the case of firms, those located in areas more exposed to
+climate risk pay higher spreads on bank loans \citep{javadi2021}. To
+corroborate this, there is evidence that banks raise spreads for
+borrowers that are exposed to the same type of risk but were not
+themselves affected, which indicates that lenders update their
+assessment of risk and do not solely respond to realised losses
+\citep{correa2026}. Similar pricing effects are found for mortgages on
+properties exposed to sea level rise\citep{nguyen2022}. In the case of
+households, disasters increase financial distress \citep{HO2023102790},
+insurance payments are have been found to be used to repay mortgage debt
+\citep{Household2017}, and lending standards are tighter in areas prone
+to disasters \citep{Duanmu02012022}. These findings have motivated the
+examination of climate risk in the context of financial stability
+\citep{dafermos2018}.
+
+The literature establishes that monetary policy affects credit through
+the external finance premium, and that climate shocks affect the balance
+sheets and risk assessments on which the premium depends. What has not
+been examined is the interaction between them. In particular, whether a
+given policy surprise has a different effect on credit when it coincides
+with a climate shock. The question matters most where exposure to
+physical climate risk is high, agriculture depends on rainfall and food
+prices carry a large weight in inflation, which describes many emerging
+economies and South Africa in particular.
 
 \section{Conceptual Framework}\label{conceptual-framework}
 
@@ -318,23 +524,17 @@ We argue that climate shocks may alter the strength of the credit
 channel by affecting the financial position of corporates, households
 and banks. For simplicity, we illustrate the transmission of a
 contractionary monetary policy shock through the credit channel
-throughout this section. We distinguish between two possible effects
-that can ensue when a monetary policy shock coincides with a climate
-shock: amplification and dampening. We define amplification as a
-strengthening of the response of corporates or households to a monetary
-policy shock, such that the response of credit rates or volumes moves in
-the same direction as the response to the monetary policy shock alone,
-but with a larger absolute magnitude when the climate shock is present.
-A dampening effect, in contrast, occurs when the response continues to
-move in the same direction as the response to the monetary policy shock
-alone, but with a smaller absolute magnitude when the climate shock is
-present.
+throughout this section. We say that transmission is stronger when the
+response of credit to the surprise has the same sign as in the absence
+of a climate shock but is larger in absolute size, and weaker when it
+has the same sign but is smaller. If the climate shock leaves the
+response unchanged, transmission is unaffected.
 
 \subsection{Corporates}\label{corporates}
 
 From the perspective of corporates, we draw from a framework put forward
 by \citet{Bean2002Financial} as follows:
-\begin{equation}\phantomsection\label{eq-corporate_interest_rate}{
+\begin{equation}\protect\phantomsection\label{eq-corporate_interest_rate}{
 R_{it}^{c} = R_t + f(D_t/E_t), \qquad f' > 0
 }\end{equation}
 
@@ -358,10 +558,9 @@ while the associated decline in profitability, asset values and net
 worth can reduce equity, \(E_t\). Consequently, a climate shock may
 increase a corporate's finance premium and in turn, raise the cost of
 external finance faced by the corporate. In this way, an adverse climate
-shock amplifies a contractionary monetary policy shock.
+shock yields stronger monetary policy transmission.
 
-The same framework allows for a dampening effect of contractionary
-monetary policy. That is, firms with large cash buffers, liquid assets
+The premium need not rise. Firms with large cash buffers, liquid assets
 or adequate insurance coverage may experience little or no deterioration
 in their balance sheets, resulting in little or no change in \(D_t/E_t\)
 and consequently in the external finance premium, \(f(D_t/E_t)\),
@@ -391,7 +590,7 @@ faced by firms.
 
 Analogous to Equation~\ref{eq-corporate_interest_rate}, we this of
 households facing an interest rate according to the following Equation:
-\begin{equation}\phantomsection\label{eq-household_interest_rate}{
+\begin{equation}\protect\phantomsection\label{eq-household_interest_rate}{
 R_{it}^{h} = R_t + \phi_{t}, \qquad \phi_{t} > 0
 }\end{equation} where \(R_{it}^{h}\) is the interest rate faced by
 households as a result of the policy rate \(R_t\) and the
@@ -407,22 +606,18 @@ transmission of monetary policy varies across households according to a
 range of factors including their exposure to income fluctuations
 \citep{SLACALEK2020103879}.
 
-The household mechanism ensues similarly to the case of firms. On the
-one hand, climate shocks may amplify the credit channel's response to
-monetary policy shocks. It follows that a climate shock may reduce
-household income, wealth or damage collateral. This deterioration in the
-balance sheet of households increases the household-specific spread,
-\(\phi_{t}\), causing affected households to face higher borrowing costs
-for a given monetary policy rate. On the other hand, climate shocks may
-dampen this impact in a similar way to the case of corporates. That is
-households with liquid assets, insurance coverage or other financial
-buffers may be able to absorb climate-related losses without a
-deterioration in their financial position or increased reliance on
-external finance. In such cases, the climate shock may generate little
-change in \(\phi_{t}\) and therefore need not amplify the response of
-household borrowing costs to monetary policy.Empirical evidence suggests
-that insurance may lower debt levels in the face of disasters as
-households use insurance payouts to pay off mortgages rather than to
+The household mechanism ensues similarly to the case of firms. It
+follows that a climate shock may reduce household income, wealth or
+damage collateral. This deterioration in the balance sheet of households
+increases the household-specific spread, \(\phi_{t}\), causing affected
+households to face higher borrowing costs for a given monetary policy
+rate. On the other hand, households with liquid assets, insurance
+coverage or other financial buffers may be able to absorb
+climate-related losses without a deterioration in their financial
+position or increased reliance on external finance. In such cases, the
+climate shock may generate no change in \(\phi_{t}\). Empirical evidence
+suggests that insurance may lower debt levels in the face of disasters
+as households use insurance payouts to pay off mortgages rather than to
 reconstruct \citep{Household2017}.
 
 \subsection{Banks}\label{banks}
@@ -438,20 +633,19 @@ faced more damage from climate shocks relative to less damaged regions
 pose stricter lending conditions to borowers in disaster-prone regions
 \citep{Duanmu02012022}.
 
-On the other hand, a climate shock may dampen the transmission of
-monetary policy if it reduces the demand for credit. A deterioration in
-economic activity following a climate shock or adequate buffers to
-climate shocks may weaken corporates' and households' demand for new
-borrowing, reducing banks' loan demand and limiting the extent to which
-the shock translates into tighter credit conditions. When loan demand is
-weaker, banks may have less scope or incentive to adjust lending rates
-in response to changes in the riskiness of their borrowers. In this
-case, the climate shock may generate little additional increase in the
-spread between lending rates and the policy rate, thereby limiting its
-potential to amplify the increase in borrowing costs associated with a
-monetary policy tightening.
+There is also a force in the other direction where a climate shock may
+reduces the demand for credit. A deterioration in economic activity
+following a climate shock or adequate buffers to climate shocks may
+weaken corporates' and households' demand for new borrowing, reducing
+banks' loan demand and limiting the extent to which the shock translates
+into tighter credit conditions. When loan demand is weaker, banks may
+have less scope or incentive to adjust lending rates in response to
+changes in the riskiness of their borrowers. In this case, the climate
+shock may generate little additional increase in the spread between
+lending rates and the policy rate, thereby limiting its potential to
+alter monetary policy transmission.
 
-\subsection{Policy}\label{policy}
+\subsection{Monetary Policy Surprises}\label{monetary-policy-surprises}
 
 We must also consider the role that the policy rate, itself, plays in
 the determination of credit rates and, by extension, volumes. Two
@@ -467,8 +661,19 @@ passthrough in the credit market is faster when the policy rate is
 correctly anticipated \citep{KLEIMEIER20061839}. We study monetary
 policy surprises which, by design, are unanticipated.
 
-This has non-negligible implications for credit condition outcomes. In
-particular,\ldots{}
+This has non-negligible implications for credit condition outcomes. The
+first is that since lending rates adjust gradually to a surprise, any
+effect of climate conditions on that adjustment is likely to appear over
+several quarters, which is why we trace responses over a horizon of
+three years. The second implication is that since a surprise may convey
+information about the outlook as well as a change in the stance of
+policy \citep{nakamura2018}, the response of lending rates in normal
+conditions need not have the sign or shape of a textbook tightening. Our
+interest is in the difference between the response with and without a
+climate shock, which does not depend on the baseline having a particular
+shape. Finally, since the central bank may respond to the price effects
+of weather, a measured surprise could be correlated with climate
+conditions. Section 4 describes how we address this.
 
 \subsection{Climate Shock
 Non-Linearity}\label{climate-shock-non-linearity}
@@ -517,7 +722,7 @@ long-run historical norms in temperature and precipitation.
 
 The climate shocks are calculated as follows:
 
-\begin{equation}\phantomsection\label{eq-weather_shock}{ ClimateShock_{t} =  \dfrac{T_{t} -\overline{T}_{t} }{\sigma(T_{t})}, }\end{equation}
+\begin{equation}\protect\phantomsection\label{eq-weather_shock}{ ClimateShock_{t} =  \dfrac{T_{t} -\overline{T}_{t} }{\sigma(T_{t})}, }\end{equation}
 
 where \(ClimateShock_{t}\) is the temperature or precipitation shock at
 time \(t\) and \(T_{t}\) is the observed population-weighted climate
@@ -575,7 +780,7 @@ treat whatever is left over --- the part of the rate change that cannot
 be explained by those forecasts --- as the true policy surprise.
 Formally:
 
-\begin{equation}\phantomsection\label{eq-mp-shock}{
+\begin{equation}\protect\phantomsection\label{eq-mp-shock}{
 \Delta r_t = \alpha + \tilde{r_t} + \sum_{t=0}^{2} \beta_t \Delta \tilde{y_t} + \sum_{t=0}^{2} \delta_t \tilde{\pi_t} + \varepsilon_t,
 }\end{equation}
 
@@ -595,7 +800,7 @@ errors --- the gap between what forecasters expected and what actually
 occurred --- rather than SARB forecasts. The construction proceeds in
 two steps. First, for each variable \(i\), the forecast error is:
 
-\begin{equation}\phantomsection\label{eq-forecast_error}{
+\begin{equation}\protect\phantomsection\label{eq-forecast_error}{
 FE^i_{t} =  EXP^i_{t} - ACT^i_{t},
 }\end{equation}
 
@@ -606,7 +811,7 @@ Bloomberg consensus forecast made beforehand. In the second step, the
 policy rate forecast error is regressed on the inflation and output
 growth forecast errors:
 
-\begin{equation}\phantomsection\label{eq-m_surprise}{
+\begin{equation}\protect\phantomsection\label{eq-m_surprise}{
 FE^{r}_{t} = \alpha + \beta FE^{\pi}_{t} + \gamma FE^{y}_t + \epsilon_t,
 }\end{equation}
 
@@ -637,7 +842,7 @@ partly reflect climate events rather than pure policy decisions, which
 would confound our estimates. To address this, we regress each monetary
 policy shock on the climate shock measures:
 
-\begin{equation}\phantomsection\label{eq-purge}{
+\begin{equation}\protect\phantomsection\label{eq-purge}{
 \text{MPShock}^i_{t} = \text{ClimateShock}^i_t + \varepsilon^i_t,
 }\end{equation}
 
@@ -651,10 +856,10 @@ subsequent estimations. ** To find sources**
 \subsubsection{Panel estimation}\label{panel-estimation}
 
 Our first estimating equation tests whether the effect of a monetary
-policy shock on credit is amplified or dampened when a climate shock
-occurs at the same time:
+policy shock on credit is altered when a climate shock occurs at the
+same time:
 
-\begin{equation}\phantomsection\label{eq-credit}{
+\begin{equation}\protect\phantomsection\label{eq-credit}{
 \begin{aligned}
 \text{Credit}_{s,t} = &\beta_0 + \beta_1 \text{ClimateShock}_{t}^k  + \beta_2 \text{MPShock}_t + 
                        \beta_3 (\text{ClimateShock}_t^k \times \text{MPShock}_t) + \\
@@ -681,7 +886,7 @@ response of credit over time, we use the local projections method of
 \citet{jorda2005}, estimating a separate regression for each horizon
 \(h = 0, 1, \ldots, H\):
 
-\begin{equation}\phantomsection\label{eq-panel_credit}{
+\begin{equation}\protect\phantomsection\label{eq-panel_credit}{
 \begin{aligned}
 {Credit}_{s,t+h} -{Credit}_{s,t-1} =  &\beta^h_0 + \beta^h_1 \text{ClimateShock}_{t}^k  + \beta^h_2 \text{MPShock}_t + \\ &\beta^h_3 (\text{ClimateShock}_t^k\times\text{MPShock}_t) + 
                                       \Gamma X_t + \gamma_s + \tau t + \varepsilon^h_{s,t},
@@ -709,7 +914,7 @@ Policy?}\label{contemporaneous-evidence-does-climate-alter-the-credit-response-t
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-credit_fe_temp_models-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-credit_fe_temp_models-1.png}}
 
 }
 
@@ -730,7 +935,7 @@ Time}\label{the-dynamic-credit-channel-how-climatemonetary-policy-interactions-e
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-rate_corporate_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-rate_corporate_temp-1.png}}
 
 }
 
@@ -745,7 +950,7 @@ lending rates to monetary policy shocks: temperature shock interaction}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-rate_corporate_precip-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-rate_corporate_precip-1.png}}
 
 }
 
@@ -763,7 +968,7 @@ interaction}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-rate_household_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-rate_household_temp-1.png}}
 
 }
 
@@ -778,7 +983,7 @@ lending rates to monetary policy shocks: temperature shock interaction}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-rate_household_precip-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-rate_household_precip-1.png}}
 
 }
 
@@ -799,7 +1004,7 @@ Channel}\label{persistence-and-timing-of-the-climate-credit-channel}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-persistence-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-persistence-1.png}}
 
 }
 
@@ -816,7 +1021,7 @@ climate--monetary policy interaction}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-product_persistence-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-product_persistence-1.png}}
 
 }
 
@@ -834,7 +1039,7 @@ Transmission}\label{when-climate-shocks-are-severe-asymmetric-effects-on-credit-
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-asym_rate_corporate_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-asym_rate_corporate_temp-1.png}}
 
 }
 
@@ -851,7 +1056,7 @@ responses of corporate lending rates under extreme temperature states}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-asym_rate_household_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-asym_rate_household_temp-1.png}}
 
 }
 
@@ -975,7 +1180,7 @@ in the present framework.
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-lending_volume_growth_data-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-lending_volume_growth_data-1.png}}
 
 }
 
@@ -990,7 +1195,7 @@ extension by borrower type and product, 2011--2025}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-climate_shocks_data-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-climate_shocks_data-1.png}}
 
 }
 
@@ -1005,7 +1210,7 @@ and precipitation shocks for South Africa, 2011--2025}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-market_based_surprises_data-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-market_based_surprises_data-1.png}}
 
 }
 
@@ -1020,7 +1225,7 @@ market-based monetary policy surprise factors, 2011--2025}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-theory_based_surprises_data-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-theory_based_surprises_data-1.png}}
 
 }
 
@@ -1205,7 +1410,7 @@ used in the analysis}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-rates_fe_temp_models-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-rates_fe_temp_models-1.png}}
 
 }
 
@@ -1222,7 +1427,7 @@ monetary policy shocks on credit growth: fixed effects estimates}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-corporate_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-corporate_temp-1.png}}
 
 }
 
@@ -1239,7 +1444,7 @@ growth to monetary policy shocks: temperature shock interaction}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-household_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-household_temp-1.png}}
 
 }
 
@@ -1257,7 +1462,7 @@ projections}\label{asymmetric-local-projections}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-asym_corporate_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-asym_corporate_temp-1.png}}
 
 }
 
@@ -1274,7 +1479,7 @@ corporate credit growth under extreme temperature states}
 
 \centering{
 
-\includegraphics{climate_credit_channel_files/figure-pdf/fig-asym_household_temp-1.png}
+\pandocbounded{\includegraphics[keepaspectratio]{climate_credit_channel_files/figure-pdf/fig-asym_household_temp-1.png}}
 
 }
 
@@ -1289,6 +1494,7 @@ household credit growth under extreme temperature states}
 
 
 \renewcommand\refname{Credit rates results with controls (to complete)}
+
 
 
 \end{document}
